@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>مشروع تربوي | تطوير المناهج في الأردن</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+
+    *{
+      margin:0;
+      padding:0;
+      box-sizing:border-box;
+      font-family:'Cairo',sans-serif;
+      scroll-behavior:smooth;
+    }
+
+    body{
+      background:#eef5f9;
+      color:#1e293b;
+      overflow-x:hidden;
+      line-height:2;
+    }
+
+    /* خلفية متحركة */
+
+    body::before{
+      content:"";
+      position:fixed;
+      width:700px;
+      height:700px;
+      background:radial-gradient(circle,#0f766e25,transparent 70%);
+      top:-250px;
+      left:-250px;
+      z-index:-1;
+    }
+
+    body::after{
+      content:"";
+      position:fixed;
+      width:600px;
+      height:600px;
+      background:radial-gradient(circle,#2563eb20,transparent 70%);
+      bottom:-250px;
+      right:-250px;
+      z-index:-1;
+    }
+
+    header{
+      min-height:100vh;
+      background:
+      linear-gradient(rgba(15,23,42,.88),rgba(15,118,110,.88)),
+      url('https://images.unsplash.com/photo-1524995997946-a1c2e315a42f?q=80&w=1600&auto=format&fit=crop');
+      background-size:cover;
+      background-position:center;
+      color:white;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      text-align:center;
+      padding:40px 20px;
+      position:relative;
+    }
+
+    .hero{
+      max-width:1000px;
+      animation:fadeIn 1.2s ease;
+    }
+
+    .badge{
+      display:inline-block;
+      background:rgba(255,255,255,0.15);
+      padding:10px 22px;
+      border-radius:50px;
+      font-size:18px;
+      margin-bottom:25px;
+      backdrop-filter:blur(10px);
+      border:1px solid rgba(255,255,255,0.2);
+    }
+
+    header h1{
+      font-size:72px;
+      margin-bottom:20px;
+      font-weight:800;
+      letter-spacing:1px;
+    }
+
+    header h2{
+      font-size:34px;
+      margin-bottom:25px;
+      color:#d1fae5;
+      font-weight:700;
+    }
+
+    header p{
+      font-size:22px;
+      max-width:850px;
+      margin:auto;
+      color:#f8fafc;
+    }
+
+    .hero-info{
+      margin-top:40px;
+      display:flex;
+      justify-content:center;
+      gap:20px;
+      flex-wrap:wrap;
+    }
+
+    .hero-card{
+      background:rgba(255,255,255,0.12);
+      border:1px solid rgba(255,255,255,0.15);
+      backdrop-filter:blur(12px);
+      padding:18px 25px;
+      border-radius:20px;
+      min-width:250px;
+    }
+
+    .hero-card h3{
+      font-size:20px;
+      margin-bottom:8px;
+      color:#a7f3d0;
+    }
+
+    .hero-card p{
+      font-size:18px;
+    }
+
+    .container{
+      width:90%;
+      max-width:1300px;
+      margin:auto;
+      padding:80px 0;
+    }
+
+    .section-title{
+      text-align:center;
+      margin-bottom:50px;
+    }
+
+    .section-title h2{
+      font-size:48px;
+      color:#0f172a;
+      margin-bottom:10px;
+    }
+
+    .section-title p{
+      color:#475569;
+      font-size:20px;
+    }
+
+    .card{
+      background:white;
+      border-radius:30px;
+      padding:40px;
+      margin-bottom:35px;
+      box-shadow:0 10px 35px rgba(15,23,42,0.08);
+      transition:0.4s;
+      border:1px solid #e2e8f0;
+    }
+
+    .card:hover{
+      transform:translateY(-8px);
+      box-shadow:0 18px 40px rgba(15,23,42,0.12);
+    }
+
+    .card h3{
+      font-size:38px;
+      margin-bottom:25px;
+      color:#0f172a;
+      position:relative;
+      padding-right:18px;
+    }
+
+    .card h3::before{
+      content:"";
+      position:absolute;
+      right:0;
+      top:10px;
+      width:6px;
+      height:40px;
+      border-radius:20px;
+      background:linear-gradient(#0f766e,#2563eb);
+    }
+
+    .card p{
+      font-size:21px;
+      color:#334155;
+    }
+
+    /* أهداف */
+
+    .goals{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+      gap:25px;
+      margin-top:30px;
+    }
+
+    .goal-box{
+      background:linear-gradient(135deg,#dbeafe,#ccfbf1);
+      padding:35px;
+      border-radius:25px;
+      text-align:center;
+      transition:0.4s;
+      position:relative;
+      overflow:hidden;
+    }
+
+    .goal-box::before{
+      content:"";
+      position:absolute;
+      width:150px;
+      height:150px;
+      background:rgba(255,255,255,.35);
+      border-radius:50%;
+      top:-70px;
+      left:-70px;
+    }
+
+    .goal-box:hover{
+      transform:translateY(-10px) scale(1.03);
+    }
+
+    .goal-box .icon{
+      font-size:55px;
+      margin-bottom:15px;
+    }
+
+    .goal-box h4{
+      font-size:24px;
+      color:#0f172a;
+    }
+
+    /* الخط الزمني */
+
+    .timeline{
+      position:relative;
+      margin-top:40px;
+    }
+
+    .timeline::before{
+      content:"";
+      position:absolute;
+      right:50%;
+      top:0;
+      width:5px;
+      height:100%;
+      background:#0f766e;
+      transform:translateX(50%);
+      border-radius:10px;
+    }
+
+    .timeline-item{
+      width:45%;
+      background:white;
+      padding:30px;
+      border-radius:25px;
+      position:relative;
+      margin-bottom:40px;
+      box-shadow:0 8px 20px rgba(0,0,0,0.08);
+    }
+
+    .timeline-item:nth-child(odd){
+      margin-right:auto;
+    }
+
+    .timeline-item:nth-child(even){
+      margin-left:auto;
+    }
+
+    .timeline-item::before{
+      content:"";
+      position:absolute;
+      top:35px;
+      width:22px;
+      height:22px;
+      background:#0f766e;
+      border:5px solid white;
+      border-radius:50%;
+      box-shadow:0 0 0 5px #0f766e30;
+    }
+
+    .timeline-item:nth-child(odd)::before{
+      left:-13px;
+    }
+
+    .timeline-item:nth-child(even)::before{
+      right:-13px;
+    }
+
+    .timeline-item h4{
+      font-size:28px;
+      margin-bottom:10px;
+      color:#0f172a;
+    }
+
+    .timeline-item span{
+      display:inline-block;
+      margin-bottom:15px;
+      color:#0f766e;
+      font-weight:700;
+      font-size:18px;
+    }
+
+    .timeline-item p{
+      font-size:19px;
+    }
+
+    /* الاتجاهات */
+
+    .trends{
+      display:grid;
+      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+      gap:25px;
+      margin-top:35px;
+    }
+
+    .trend{
+      background:white;
+      border-radius:25px;
+      padding:30px;
+      border-top:6px solid #0f766e;
+      box-shadow:0 6px 20px rgba(0,0,0,0.07);
+      transition:0.3s;
+    }
+
+    .trend:hover{
+      transform:translateY(-8px);
+    }
+
+    .trend h4{
+      font-size:26px;
+      margin-bottom:15px;
+      color:#0f172a;
+    }
+
+    .trend p{
+      font-size:19px;
+    }
+
+    /* التوصيات */
+
+    .recommendations ul{
+      list-style:none;
+      margin-top:25px;
+    }
+
+    .recommendations li{
+      background:#f0fdfa;
+      margin-bottom:18px;
+      padding:20px;
+      border-radius:16px;
+      font-size:21px;
+      border-right:6px solid #0f766e;
+      transition:0.3s;
+    }
+
+    .recommendations li:hover{
+      transform:translateX(-5px);
+      background:#d1fae5;
+    }
+
+    footer{
+      background:#0f172a;
+      color:white;
+      text-align:center;
+      padding:60px 20px;
+      margin-top:70px;
+    }
+
+    footer h3{
+      font-size:36px;
+      margin-bottom:15px;
+    }
+
+    footer p{
+      font-size:20px;
+      color:#cbd5e1;
+    }
+
+    @keyframes fadeIn{
+      from{
+        opacity:0;
+        transform:translateY(40px);
+      }
+      to{
+        opacity:1;
+        transform:translateY(0);
+      }
+    }
+
+    /* موبايل */
+
+    @media(max-width:900px){
+
+      header h1{
+        font-size:46px;
+      }
+
+      header h2{
+        font-size:26px;
+      }
+
+      header p{
+        font-size:18px;
+      }
+
+      .section-title h2{
+        font-size:36px;
+      }
+
+      .timeline::before{
+        right:15px;
+      }
+
+      .timeline-item{
+        width:100%;
+        margin-right:0 !important;
+        margin-left:0 !important;
+        padding-right:50px;
+      }
+
+      .timeline-item::before{
+        right:4px !important;
+        left:auto !important;
+      }
+
+    }
+
+  </style>
+</head>
+
+<body>
+
+<header>
+
+  <div class="hero">
+
+    <div class="badge">
+      مشروع أكاديمي تربوي احترافي
+    </div>
+
+    <h1>تطوير المناهج في الأردن</h1>
+
+    <h2>
+      تقييم تجربة الأردن في تطوير المناهج التربوية
+    </h2>
+
+    <p>
+      مشروع تربوي يهدف إلى تحليل مراحل تطوير المناهج في الأردن
+      واستعراض الاتجاهات التربوية الحديثة والتوصيات المستقبلية
+      لبناء نظام تعليمي متطور يواكب متطلبات العصر.
+    </p>
+
+    <div class="hero-info">
+
+      <div class="hero-card">
+        <h3>إعداد المشروع</h3>
+        <p>المعلمة إيمان أبو قديس</p>
+      </div>
+
+      <div class="hero-card">
+        <h3>إشراف أكاديمي</h3>
+        <p>الدكتورة إسراء الطلافحة</p>
+      </div>
+
+      <div class="hero-card">
+        <h3>المبحث</h3>
+        <p>تخطيط المنهاج وتطويرها</p>
+      </div>
+
+    </div>
+
+  </div>
+
+</header>
+
+<div class="container">
+
+  <div class="section-title">
+    <h2>نبذة عن المشروع</h2>
+    <p>
+      دراسة تحليلية حول تطور المناهج التعليمية في الأردن
+      وأثرها في تطوير العملية التعليمية.
+    </p>
+  </div>
+
+  <section class="card">
+
+    <h3>مقدمة المشروع</h3>
+
+    <p>
+      شهد الأردن خلال العقود الأخيرة تطورًا واضحًا في المناهج التعليمية
+      بهدف مواكبة التطورات العالمية والتكنولوجية، والانتقال من أساليب
+      التعليم التقليدية إلى أساليب حديثة تعتمد على التفكير الناقد،
+      والإبداع، والتعلم النشط، والتعليم الرقمي.
+      ويأتي هذا المشروع لتسليط الضوء على أبرز مراحل تطوير المناهج
+      والاتجاهات التربوية الحديثة التي ساهمت في تحسين جودة التعليم.
+    </p>
+
+  </section>
+
+  <section class="card">
+
+    <h3>أهداف المشروع</h3>
+
+    <div class="goals">
+
+      <div class="goal-box">
+        <div class="icon">🎯</div>
+        <h4>تحليل مراحل تطوير المناهج</h4>
+      </div>
+
+      <div class="goal-box">
+        <div class="icon">📘</div>
+        <h4>مناقشة الاتجاهات التربوية الحديثة</h4>
+      </div>
+
+      <div class="goal-box">
+        <div class="icon">💡</div>
+        <h4>تقديم توصيات مستقبلية</h4>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h3>مراحل تطوير المناهج في الأردن</h3>
+
+    <div class="timeline">
+
+      <div class="timeline-item">
+        <h4>المرحلة الأولى</h4>
+        <span>قبل عام 1989</span>
+
+        <p>
+          الاعتماد على المناهج التقليدية وأساليب الحفظ والتلقين
+          والتركيز على نقل المعلومات بشكل مباشر.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>المرحلة الثانية</h4>
+        <span>1989 - 1999</span>
+
+        <p>
+          بداية تحديث المناهج التعليمية وإدخال الأنشطة التعليمية
+          وتطوير المحتوى التربوي.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>المرحلة الثالثة</h4>
+        <span>2000 - 2015</span>
+
+        <p>
+          التركيز على مهارات التفكير الناقد والإبداع
+          وربط التعليم بالحياة العملية.
+        </p>
+      </div>
+
+      <div class="timeline-item">
+        <h4>المرحلة الرابعة</h4>
+        <span>2016 - حتى الآن</span>
+
+        <p>
+          دمج التكنولوجيا الحديثة والتعليم الرقمي
+          والمنصات التعليمية في العملية التعليمية.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card">
+
+    <h3>الاتجاهات التربوية الحديثة</h3>
+
+    <div class="trends">
+
+      <div class="trend">
+        <h4>التعلم النشط</h4>
+
+        <p>
+          جعل الطالب محور العملية التعليمية من خلال
+          التفاعل والمشاركة والتطبيق العملي.
+        </p>
+      </div>
+
+      <div class="trend">
+        <h4>التعليم الرقمي</h4>
+
+        <p>
+          استخدام التكنولوجيا الحديثة والمنصات التعليمية
+          لتحسين جودة التعلم.
+        </p>
+      </div>
+
+      <div class="trend">
+        <h4>التعليم القائم على الكفايات</h4>
+
+        <p>
+          تنمية المهارات العملية والتفكير الإبداعي
+          والاعتماد على حل المشكلات.
+        </p>
+      </div>
+
+      <div class="trend">
+        <h4>التعليم الشامل</h4>
+
+        <p>
+          مراعاة الفروق الفردية وتحقيق العدالة التعليمية
+          لجميع الطلبة.
+        </p>
+      </div>
+
+    </div>
+
+  </section>
+
+  <section class="card recommendations">
+
+    <h3>التوصيات المستقبلية</h3>
+
+    <ul>
+      <li>✅ الاستمرار في تحديث المناهج بصورة دورية.</li>
+      <li>✅ تعزيز مهارات التفكير الناقد والإبداع.</li>
+      <li>✅ زيادة توظيف التكنولوجيا في التعليم.</li>
+      <li>✅ تطوير أدوات التقويم الحديثة.</li>
+      <li>✅ تدريب المعلمين على الاتجاهات التربوية الحديثة.</li>
+      <li>✅ ربط المناهج بالحياة العملية وسوق العمل.</li>
+    </ul>
+
+  </section>
+
+</div>
+
+<footer>
+
+  <h3>
+    نحو مناهج تعليمية عصرية لبناء مستقبل أفضل
+  </h3>
+
+  <p>
+    مشروع مقدم من المعلمة إيمان أبو قديس
+    <br>
+    بإشراف الدكتورة إسراء الطلافحة
+    <br>
+    مبحث تخطيط المناهج وتطويرها
+  </p>
+
+</footer>
+
+</body>
+</html>
